@@ -23,6 +23,7 @@ CREATE TABLE Employees (
     AccountNumber VARCHAR(20) NOT NULL UNIQUE,
     PostID INT NOT NULL,
     Salary DECIMAL(10, 2) NOT NULL,
+    JoiningDate DATE NOT NULL,
     FOREIGN KEY (PostID) REFERENCES Positions(PostID)
 );
 
@@ -33,10 +34,10 @@ INSERT INTO Positions (PostID, PostName, BaseSalary) VALUES
 (3, 'Graphic Designer', 65000.00);
 
 -- Insert Employee Data
-INSERT INTO Employees (EmployeeID, Name, AccountNumber, PostID, Salary) VALUES
-(1001, 'Ahmed Khan', 'ACC001001', 1, 75000.00),
-(1002, 'Fatima Ali', 'ACC001002', 2, 95000.00),
-(1003, 'Hassan Malik', 'ACC001003', 3, 65000.00),
-(1004, 'Zara Hussain', 'ACC001004', 1, 78000.00),
-(1005, 'Ibrahim Hassan', 'ACC001005', 2, 98000.00),
-(1006, 'Ayesha Raza', 'ACC001006', 3, 68000.00);
+INSERT INTO Employees (EmployeeID, Name, AccountNumber, PostID, Salary, JoiningDate) VALUES
+(1001, 'Ahmed Khan', 'ACC001001', 1, 75000.00, '2022-01-15'),
+(1002, 'Fatima Ali', 'ACC001002', 2, 95000.00, '2021-03-20'),
+(1003, 'Hassan Malik', 'ACC001003', 3, 65000.00, '2023-06-10'),
+(1004, 'Zara Hussain', 'ACC001004', 1, 78000.00, '2022-09-05'),
+(1005, 'Ibrahim Hassan', 'ACC001005', 2, 98000.00, '2020-11-12'),
+(1006, 'Ayesha Raza', 'ACC001006', 3, 68000.00, '2023-02-28');
