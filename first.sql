@@ -41,3 +41,16 @@ INSERT INTO Employees (EmployeeID, Name, AccountNumber, PostID, Salary, JoiningD
 (1004, 'Zara Hussain', 'ACC001004', 1, 78000.00, '2022-09-05'),
 (1005, 'Ibrahim Hassan', 'ACC001005', 2, 98000.00, '2020-11-12'),
 (1006, 'Ayesha Raza', 'ACC001006', 3, 68000.00, '2023-02-28');
+
+-- Query to retrieve Finance Employees
+SELECT 
+    E.EmployeeID,
+    E.Name,
+    E.AccountNumber,
+    P.PostName,
+    E.Salary,
+    E.JoiningDate
+FROM Employees E
+JOIN Positions P ON E.PostID = P.PostID
+WHERE P.PostName = 'Finance'
+ORDER BY E.EmployeeID;
